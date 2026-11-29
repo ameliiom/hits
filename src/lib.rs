@@ -13,6 +13,7 @@ mod kit;
 #[cfg(not(kit_local))]
 use ::kit;
 mod client;
+mod dodge;
 pub mod look;
 mod payloads;
 mod server;
@@ -26,7 +27,8 @@ pub(crate) mod setting {
 }
 
 use mod_api::{
-    ClientHost, Flow, IPayloadContext, LevelRandomHost, LivingDamagePostEvent, LivingHealEvent, LoopContext, LoopSide, PayloadId,
+    ClientHost, ClientTickPreEvent, Flow, IPayloadContext, LevelRandomHost, LivingDamagePostEvent, LivingHealEvent,
+    LivingIncomingDamageEvent, LoopContext, LoopSide, PayloadId,
     PlayerLoggedOutEvent, Registrar, RegistrationContext, RenderLivingPostEvent, ServerHost, ServerTickEvent, ServerTickPhase,
 };
 #[allow(unused_imports)]
@@ -44,12 +46,25 @@ pub struct Mod;
 #[mod_api::horizon_mod]
 impl mod_api::Hooks for Mod {
     fn register(&self, r: &mut dyn Registrar, _cx: &RegistrationContext) {
-        if let Err(e) = r.register_setting(setting::NUMBERS.spec(MOD_ID)) {
-            eprintln!("[hits] setting {}: {e:?}", setting::NUMBERS.key);
+        for key in [setting::NUMBERS, kit::comforts::ALL] {
+            if let Err(e) = r.register_setting(key.spec(MOD_ID)) {
+                eprintln!("[hits] setting {}: {e:?}", key.key);
+            }
         }
         let mut handlers = r.payload_handlers();
-        let mut v1 = handlers.registrar("1").optional();
-        let _ = payloads::HIT.set(v1.play_to_client_typed(PayloadId("hits:hit".into()), on_hit));
+        let mut v2 = handlers.registrar("2").optional();
+        let _ = payloads::HIT.set(v2.play_to_client_typed(PayloadId("hits:hit".into()), on_hit));
+        let _ = payloads::DODGE.set(v2.play_to_server_typed(PayloadId("hits:dodge".into()), dodge::asked));
+    }
+
+    /// A hit is about to land: inside a perfect dodge it misses (no damage, no knockback).
+    fn living_incoming_damage(&self, _: &mut dyn LevelRandomHost, event: &mut LivingIncomingDamageEvent<'_>) -> Flow {
+        let from_someone = event.source.causing != 0 || event.source.direct != 0;
+        if dodge::misses(event.entity, from_someone) { Flow::Cancel } else { Flow::Continue }
+    }
+
+    fn client_tick_pre(&self, host: &mut dyn ClientHost, _: &mut ClientTickPreEvent) {
+        dodge::client_tick(host);
     }
 
     /// A living entity took a hit (its final damage, after armour and the rest).
@@ -70,11 +85,13 @@ impl mod_api::Hooks for Mod {
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
         if matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             server::tick(host);
+            dodge::server_tick();
         }
     }
 
     fn player_logged_out(&self, _: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
         server::forget(event.player);
+        dodge::forget(event.player);
     }
 
     fn render_living_post(&self, host: &dyn ClientHost, event: &mut RenderLivingPostEvent<'_>) {

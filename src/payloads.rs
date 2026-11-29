@@ -1,5 +1,5 @@
-//! What crosses the network: the server tells players near a hurt mob what the hit did. Registered
-//! (version "1", optional) in `register`.
+//! What crosses the network: the server tells players near a hurt mob what the hit did, and a
+//! player asks for a dodge. Registered (version "2", optional: 2 added the dodge) in `register`.
 use mod_api::{PayloadCodec, ToClient, VarInt};
 use std::sync::OnceLock;
 
@@ -15,3 +15,11 @@ pub struct Hit {
 }
 
 pub static HIT: OnceLock<ToClient<Hit>> = OnceLock::new();
+
+/// Client → server: the player double-tapped a direction (`dodge::Way`'s code).
+#[derive(PayloadCodec, Clone, Debug, PartialEq)]
+pub struct Dodge {
+    pub way: VarInt,
+}
+
+pub static DODGE: OnceLock<mod_api::ToServer<Dodge>> = OnceLock::new();

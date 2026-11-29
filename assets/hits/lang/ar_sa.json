@@ -1,3 +1,9 @@
 {
-  "hits.config.numbers": "أرقام الضرر"
+  "hits.config.numbers": "أرقام الضرر",
+  "hits.node.dodge": "مراوغة",
+  "hits.node.perfect_dodge": "مراوغة مثالية",
+  "hits.node.swim_dash": "اندفاع بالسباحة",
+  "skills.perk.hits.dodge.1": "اضغط يسار أو يمين أو ورا مرتين بسرعة وتنط على جنب (مو وأنت منحني أو طاير)",
+  "skills.perk.hits.dodge.2": "الضربة اللي توصلك وأنت تراوغ ما تضرك",
+  "skills.perk.hits.swim_dash": "مع المراوغة: تحت الماي نفس الضغطتين تدفعك للجهة اللي تطالعها، مرة كل ثانيتين"
 }

@@ -1,7 +1,7 @@
 id = "hits"
 name = "Hits"
-version = "0.4.3"
-description = "Each hit's damage rises from the mob it hurt, for everyone near."
+version = "0.5.0"
+description = "Each hit's damage rises from the mob it hurt; dodge, perfect dodge and swim dash earned in Skills."
 authors = ["ameliiom"]
 license = "MIT"
 api = "0.2"

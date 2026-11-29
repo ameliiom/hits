@@ -1,3 +1,9 @@
 {
-  "hits.config.numbers": "Damage numbers"
+  "hits.config.numbers": "Damage numbers",
+  "hits.node.dodge": "Dodge",
+  "hits.node.perfect_dodge": "Perfect Dodge",
+  "hits.node.swim_dash": "Swim Dash",
+  "skills.perk.hits.dodge.1": "Double-tap left, right or back to hop aside (not while sneaking or flying)",
+  "skills.perk.hits.dodge.2": "A hit that lands just as you dodge does no damage",
+  "skills.perk.hits.swim_dash": "With Dodge: under water, the same double tap pushes you the way you look, once every 2 seconds"
 }

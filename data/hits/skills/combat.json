@@ -1,0 +1,22 @@
+{
+  "extends": "skills:combat",
+  "nodes": [
+    {
+      "id": "hits_dodge",
+      "title": "hits.node.dodge",
+      "icon": "minecraft:rabbit_foot",
+      "at": [0, 4],
+      "cost": 2,
+      "perks": [{ "tag": "hits.dodge.1" }]
+    },
+    {
+      "id": "hits_perfect_dodge",
+      "title": "hits.node.perfect_dodge",
+      "icon": "minecraft:phantom_membrane",
+      "at": [1, 4],
+      "cost": 3,
+      "needs": ["hits_dodge"],
+      "perks": [{ "tag": "hits.dodge.2" }]
+    }
+  ]
+}

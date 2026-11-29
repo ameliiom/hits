@@ -1,0 +1,14 @@
+{
+  "extends": "skills:exploration",
+  "nodes": [
+    {
+      "id": "hits_swim_dash",
+      "title": "hits.node.swim_dash",
+      "icon": "minecraft:heart_of_the_sea",
+      "at": [2, 3],
+      "cost": 2,
+      "needs": ["swimmer"],
+      "perks": [{ "tag": "hits.swim_dash" }]
+    }
+  ]
+}
