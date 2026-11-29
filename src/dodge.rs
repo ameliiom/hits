@@ -24,10 +24,12 @@ pub const COOLDOWN: u64 = 20;
 pub const SWIM_COOLDOWN: u64 = 40;
 /// A hit landing this many ticks after the hop, at most, misses with the perfect dodge.
 pub const PERFECT_TICKS: u64 = 6;
-/// The hop: sideways speed and lift, in blocks per tick (measured in the game: about 3 blocks).
-pub const HOP: f64 = 0.75;
+/// The hop: sideways speed and lift, in blocks per tick. Measured in the game (2026-11-30): 0.75
+/// carried a player about 3.8 blocks, so 0.6 for about 3.
+pub const HOP: f64 = 0.6;
 pub const LIFT: f64 = 0.25;
-/// The swim dash's speed, in blocks per tick, the way the player looks.
+/// The swim dash's speed, in blocks per tick, the way the player looks (measured: about 4.5
+/// blocks through still water).
 pub const DASH: f64 = 1.0;
 
 /// The comfort tags Skills gives (`kit::comforts`).

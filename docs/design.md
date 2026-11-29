@@ -78,9 +78,30 @@ The owner's reassessment: no fact twice on one screen. A mob's health showed bot
 two showed together. Jade owns "what you look at", so its panel keeps health and Hits keeps only
 what Jade cannot show: each hit's number rising at the mob. The hearts setting went with them.
 
+## 6e. Dodge, Perfect Dodge, Swim Dash (0.5.0, 2026-11-30)
+
+The owner's picks (batch 6 row 16 and the Grounded ideas row 25): one input, one meaning in each
+place. The double tap of left, right or back is a hop on the ground and a dash under water; forward's
+double tap stays the game's sprint. The client only sees the keys and asks (`hits:dodge`); the server
+decides from the player's earned tags (Skills: `hits.dodge.1`, `hits.dodge.2`, `hits.swim_dash`),
+ground, water, sneaking, flying, riding and cooldown, sets the velocity and plays the sound for all.
+Shown the game's way: the motion and a whoosh (the attack swish, the trident's riptide), no text.
+
+| Case (two players, measured in the game) | Result |
+|---|---|
+| Double tap A, D, S on stone (hop 0.75 blocks/tick) | about 3.8 blocks left, right, back; then set to 0.6 for about 3 |
+| Final build (hop 0.6) | about 3 blocks; sneaking + double tap: no hop; a hit right after: no damage |
+| Two single taps half a second apart | a walk of 0.7 blocks: no hop |
+| P2 hits P1 0.15 s after the hop | "Target is invulnerable": no damage (20 stays 20) |
+| P2 hits P1 0.6 s after the hop | 4 damage as usual |
+| Double tap S under water, looking north | about 4.5 blocks north |
+| A second dash right after | nothing until 2 s pass |
+| Note | a test's /damage can reach the server before the client's dodge does; in play the hop comes first |
+
 ## 7. Risks and answers
 
 | Risk | Answer |
 |---|---|
 | A big fight floods the network | at most 20 numbers a second per player, nearest first |
 | Clutter | numbers last a second and can be turned off |
+| The dodge clashes with movement | forward stays sprint; sneaking, flying and riding never dodge; a cooldown of 1 s (2 s for the dash) |
